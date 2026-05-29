@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CJ_Dev Barbershop — The Sharp Cut</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0E0B08;--s1:#161210;--s2:#1E1916;--acc:#D4973A;--acc2:#F0B85A;--text:#F5F0E8;--muted:#888070;--bdr:#2A2520;--red:#C23B22}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(212,151,58,.025) 47px,rgba(212,151,58,.025) 48px),repeating-linear-gradient(90deg,transparent,transparent 47px,rgba(212,151,58,.025) 47px,rgba(212,151,58,.025) 48px);pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:0 60px;height:70px;background:rgba(14,11,8,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--bdr)}
+.logo{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase}.logo span{color:var(--acc)}
+.nav-links{display:flex;gap:32px}.nav-links a{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);transition:color .2s}.nav-links a:hover{color:var(--acc)}
+.nav-btn{font-family:'Oswald',sans-serif;background:var(--acc);color:#0E0B08;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:10px 22px;transition:all .2s}.nav-btn:hover{background:var(--acc2)}
+.nav-toggle{display:none;background:none;border:none;color:var(--acc);font-size:22px;cursor:pointer}
+.mob{display:none;position:fixed;top:70px;left:0;right:0;z-index:99;background:var(--s1);border-bottom:1px solid var(--bdr);flex-direction:column;padding:16px 24px}
+.mob.open{display:flex}.mob a{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);padding:14px 0;border-bottom:1px solid var(--bdr)}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:flex-end;padding:0 60px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0E0B08 40%,#1a1208 100%)}
+.hero-pole{position:absolute;right:80px;top:0;bottom:0;width:80px;background:repeating-linear-gradient(180deg,#C23B22 0 40px,#F5F0E8 40px 80px,#1B4F8A 80px 120px);opacity:0.15;border-radius:4px}
+.hero-scissors{position:absolute;right:200px;top:50%;transform:translateY(-50%);font-size:280px;opacity:0.04;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.hero-since{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.hero-since::before{content:'';width:36px;height:1px;background:var(--acc)}
+.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(60px,8vw,110px);font-weight:700;line-height:.9;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:20px}
+.hero h1 .gold{color:var(--acc)}
+.hero-sub{font-size:14.5px;color:var(--muted);line-height:1.8;margin-bottom:40px;max-width:440px}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn-gold{font-family:'Oswald',sans-serif;background:var(--acc);color:#0E0B08;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:14px 30px;transition:all .2s}
+.btn-gold:hover{background:var(--acc2);transform:translateY(-2px)}
+.btn-wire{font-family:'Oswald',sans-serif;border:1px solid var(--bdr);color:var(--muted);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;padding:14px 30px;transition:all .2s}
+.btn-wire:hover{border-color:var(--acc);color:var(--acc)}
+.hero-stats{position:absolute;right:60px;bottom:80px;z-index:1;display:flex;flex-direction:column;gap:20px;text-align:right}
+.hstat-num{font-family:'Oswald',sans-serif;font-size:44px;font-weight:700;color:var(--acc);line-height:1}
+.hstat-lbl{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+/* TICKER */
+.ticker{background:var(--acc);padding:12px 0;overflow:hidden;position:relative;z-index:1}
+.tick-in{display:flex;gap:40px;animation:tick 18s linear infinite;width:max-content}
+.tick-item{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#0E0B08;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.tick-item::after{content:'✂';font-size:10px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* SECTIONS */
+.section{max-width:1100px;margin:0 auto;padding:90px 60px;position:relative;z-index:1}
+.sec-ey{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sec-ey::before{content:'';width:24px;height:1px;background:var(--acc)}
+.sec-t{font-family:'Oswald',sans-serif;font-size:clamp(34px,4vw,54px);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:48px;line-height:1}
+.sec-t .g{color:var(--acc)}
+/* SERVICES */
+.srv-bg{background:var(--s1);position:relative;z-index:1}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.srv-card{background:var(--s2);padding:32px 26px;border-top:3px solid transparent;transition:all .2s}
+.srv-card:hover{border-top-color:var(--acc);background:#252018}
+.srv-num{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.2em;color:var(--acc);margin-bottom:14px}
+.srv-icon{font-size:32px;margin-bottom:12px}
+.srv-name{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px}
+.srv-desc{font-size:12.5px;color:var(--muted);line-height:1.7}
+.srv-price{margin-top:12px;font-size:13px;font-weight:700;color:var(--acc)}
+/* BARBERS */
+.barbers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.barber-card{background:var(--s1);border:1px solid var(--bdr);padding:28px;text-align:center;transition:all .2s;position:relative;overflow:hidden}
+.barber-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.barber-card:hover::after{transform:scaleX(1)}
+.barber-avatar{width:80px;height:80px;border-radius:50%;background:var(--s2);border:3px solid var(--acc);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.barber-name{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;text-transform:uppercase;margin-bottom:4px}
+.barber-spec{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.barber-bio{font-size:12px;color:var(--muted);line-height:1.7}
+/* REVIEWS */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev-card{background:var(--s1);border:1px solid var(--bdr);padding:26px}
+.rev-stars{color:var(--acc);font-size:14px;margin-bottom:10px}
+.rev-text{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:14px;font-style:italic}
+.rev-name{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+/* BOOKING */
+.book-section{background:var(--acc);padding:72px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px;position:relative;z-index:1}
+.book-section h2{font-family:'Oswald',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:700;text-transform:uppercase;color:#0E0B08;line-height:1}
+.book-section p{font-size:13px;color:rgba(14,11,8,.65);margin-top:8px;max-width:360px}
+.book-btn{font-family:'Oswald',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;background:#0E0B08;color:var(--acc);padding:16px 36px;transition:all .2s;white-space:nowrap}
+.book-btn:hover{background:#1a1208}
+footer{background:var(--s1);border-top:1px solid var(--bdr);padding:48px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;position:relative;z-index:1}
+.flogo{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em}.flogo span{color:var(--acc)}
+.flinks{display:flex;gap:20px}.flinks a{font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);transition:color .2s}.flinks a:hover{color:var(--acc)}
+.built{background:#090806;color:rgba(255,255,255,.25);text-align:center;padding:12px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;position:relative;z-index:1}
+.built a{color:var(--acc)}
+@media(max-width:900px){nav{padding:0 20px}.nav-links,.nav-btn{display:none}.nav-toggle{display:block}.hero{padding:100px 20px 60px}.hero-stats{display:none}.section{padding:60px 20px}.srv-grid,.barbers-grid,.rev-grid{grid-template-columns:1fr 1fr}.book-section{padding:48px 20px;flex-direction:column;align-items:flex-start}footer{padding:36px 20px;flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.srv-grid,.barbers-grid,.rev-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">The <span>Sharp</span> Cut</div>
+  <div class="nav-links"><a href="#services">Services</a><a href="#barbers">Barbers</a><a href="#reviews">Reviews</a><a href="#booking">Book Now</a></div>
+  <a class="nav-btn" href="#booking">Book Now</a>
+  <button class="nav-toggle" onclick="document.getElementById('mob').classList.toggle('open')">☰</button>
+</nav>
+<div class="mob" id="mob">
+  <a href="#services" onclick="document.getElementById('mob').classList.remove('open')">Services</a>
+  <a href="#barbers" onclick="document.getElementById('mob').classList.remove('open')">Barbers</a>
+  <a href="#reviews" onclick="document.getElementById('mob').classList.remove('open')">Reviews</a>
+  <a href="#booking" onclick="document.getElementById('mob').classList.remove('open')">Book Now</a>
+</div>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pole"></div>
+  <div class="hero-scissors">✂</div>
+  <div class="hero-content">
+    <div class="hero-since">Premium Men's Grooming Since 2010</div>
+    <h1>LOOK <span class="gold">SHARP.</span><br>FEEL GREAT.</h1>
+    <p class="hero-sub">The Sharp Cut is where precision meets style. Walk-ins welcome, or book ahead to skip the wait. Your best look is 30 minutes away.</p>
+    <div class="hero-actions">
+      <a class="btn-gold" href="#booking">Book Your Cut</a>
+      <a class="btn-wire" href="#services">See Pricing</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hstat-num">3,200+</div><div class="hstat-lbl">Clients Served</div></div>
+    <div><div class="hstat-num">12+</div><div class="hstat-lbl">Years Open</div></div>
+    <div><div class="hstat-num">4.9★</div><div class="hstat-lbl">Google Rating</div></div>
+  </div>
+</section>
+<div class="ticker">
+  <div class="tick-in">
+    <span class="tick-item">Classic Cuts</span><span class="tick-item">Beard Trims</span><span class="tick-item">Hot Towel Shave</span><span class="tick-item">Fades & Tapers</span><span class="tick-item">Kids Haircuts</span><span class="tick-item">Hair Design</span>
+    <span class="tick-item">Classic Cuts</span><span class="tick-item">Beard Trims</span><span class="tick-item">Hot Towel Shave</span><span class="tick-item">Fades & Tapers</span><span class="tick-item">Kids Haircuts</span><span class="tick-item">Hair Design</span>
+  </div>
+</div>
+<div class="srv-bg" id="services">
+<section class="section">
+  <div class="sec-ey">What We Offer</div>
+  <div class="sec-t">OUR <span class="g">SERVICES</span></div>
+  <div class="srv-grid">
+    <div class="srv-card"><div class="srv-num">01</div><div class="srv-icon">💈</div><div class="srv-name">Classic Haircut</div><div class="srv-desc">Scissors or clippers — styled and finished with precision by our experienced barbers.</div><div class="srv-price">From $25</div></div>
+    <div class="srv-card"><div class="srv-num">02</div><div class="srv-icon">✂️</div><div class="srv-name">Fade & Taper</div><div class="srv-desc">High, mid, or skin fades done clean and sharp. The signature of a great barber.</div><div class="srv-price">From $30</div></div>
+    <div class="srv-card"><div class="srv-num">03</div><div class="srv-icon">🧔</div><div class="srv-name">Beard Trim & Shape</div><div class="srv-desc">Clean lines, perfect shape, and a crisp neck — your beard's best day ever.</div><div class="srv-price">From $18</div></div>
+    <div class="srv-card"><div class="srv-num">04</div><div class="srv-icon">🪒</div><div class="srv-name">Hot Towel Shave</div><div class="srv-desc">The classic straight-razor shave experience with hot towels and premium pre/post shave care.</div><div class="srv-price">From $35</div></div>
+    <div class="srv-card"><div class="srv-num">05</div><div class="srv-icon">👦</div><div class="srv-name">Kids Haircut</div><div class="srv-desc">Relaxed and fun cuts for boys 12 and under. Parents stay close, kids leave looking fresh.</div><div class="srv-price">From $20</div></div>
+    <div class="srv-card"><div class="srv-num">06</div><div class="srv-icon">💎</div><div class="srv-name">Full Grooming Package</div><div class="srv-desc">Cut + beard + hot towel shave + styling. The complete experience in one session.</div><div class="srv-price">From $65</div></div>
+  </div>
+</section>
+</div>
+<section class="section" id="barbers">
+  <div class="sec-ey">Meet the Team</div>
+  <div class="sec-t">OUR <span class="g">BARBERS</span></div>
+  <div class="barbers-grid">
+    <div class="barber-card"><div class="barber-avatar">👨🏽</div><div class="barber-name">Rico Valdez</div><div class="barber-spec">Master Barber · 12 Years</div><div class="barber-bio">Specializes in fades, skin taper, and classic cuts. Rico's attention to detail is legendary.</div></div>
+    <div class="barber-card"><div class="barber-avatar">👨🏻</div><div class="barber-name">Danny Marsh</div><div class="barber-spec">Senior Barber · 8 Years</div><div class="barber-bio">Hot towel shave specialist and beard sculptor. Danny is the one to see for the old school experience.</div></div>
+    <div class="barber-card"><div class="barber-avatar">👨🏾</div><div class="barber-name">Marcus Ford</div><div class="barber-spec">Barber · 5 Years</div><div class="barber-bio">Modern cuts, hair designs, and kids specialist. Marcus brings energy and precision to every seat.</div></div>
+  </div>
+</section>
+<div class="srv-bg" id="reviews">
+<section class="section">
+  <div class="sec-ey">What Clients Say</div>
+  <div class="sec-t">THE <span class="g">REVIEWS</span></div>
+  <div class="rev-grid">
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"Best fade I've had in years. Rico knows exactly what he's doing. I won't go anywhere else now."</div><div class="rev-name">Jake M.</div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"The hot towel shave with Danny was a full experience. Walked out feeling like a new man. 10/10."</div><div class="rev-name">Samuel C.</div></div>
+    <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"Took my son here for the first time and Marcus made him feel so comfortable. He loved it. We're regulars now."</div><div class="rev-name">Kevin T.</div></div>
+  </div>
+</section>
+</div>
+<div class="book-section" id="booking">
+  <div><h2>READY TO LOOK YOUR BEST?</h2><p>Book online in 60 seconds or walk in anytime. We're open 7 days a week.</p></div>
+  <a class="book-btn" href="mailto:hello@thesharpcut.com">Book Your Appointment →</a>
+</div>
+<footer>
+  <div><div class="flogo">The <span>Sharp</span> Cut</div><div style="font-size:11px;color:var(--muted);margin-top:6px">456 Main St · Mon–Sun 9AM–8PM · (555) 300-7777</div></div>
+  <div class="flinks"><a href="#">Services</a><a href="#">Barbers</a><a href="#">Reviews</a><a href="#">Book</a></div>
+  <div style="font-size:10px;color:var(--muted)">© 2025 The Sharp Cut</div>
+</footer>
+<div class="built">Website designed &amp; built by <a href="#">CJ_Dev</a> · Available for your business</div>
+</body></html>
